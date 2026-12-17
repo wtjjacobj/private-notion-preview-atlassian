@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Private Notion Page Preview for Jira &amp; Confluence</title>
+  <style>
+    :root { --bg:#f7f9fc; --card:#ffffff; --text:#172b4d; --muted:#5e6c84; --blue:#0052cc; --bd:#dfe1e6; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    header { background:#fff; border-bottom:1px solid var(--bd); padding:20px 24px; }
+    .wrap { max-width:860px; margin:0 auto; padding:24px 18px 56px; }
+    nav { display:flex; gap:18px; font-size:14px; margin-top:8px; }
+    nav a { color:var(--blue); text-decoration:none; font-weight:600; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:24px; margin-top:20px; }
+    h1 { margin:0; font-size:24px; }
+    h2 { margin-top:0; font-size:19px; }
+    code { background:#f1f2f4; padding:2px 6px; border-radius:4px; font-size:13px; }
+    .steps li { margin-bottom:12px; }
+    .badge { display:inline-block; background:#e9f2ff; color:var(--blue); padding:3px 10px; border-radius:99px; font-size:12px; font-weight:600; margin-bottom:8px; }
+    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:36px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="max-width:860px;margin:0 auto;">
+      <span class="badge">Atlassian Forge Serverless App · Direct Notion API</span>
+      <h1>Private Notion Page Preview for Jira &amp; Confluence</h1>
+      <nav>
+        <a href="./index.html">Getting Started</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="https://github.com/wtjjacobj/private-notion-preview-atlassian/issues" target="_blank" rel="noopener noreferrer">Support &amp; Issues</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Why Use Official API Rendering Instead of Public Iframes?</h2>
+      <p>
+        Standard link embeds and iframe widgets cannot read private Notion workspace documents, forcing teams to turn on
+        <strong>Publish to web</strong> and expose confidential PRDs, engineering specs, and runbooks to the public internet.
+      </p>
+      <p>
+        <strong>Private Notion Page Preview</strong> runs natively inside Atlassian Forge serverless infrastructure and communicates
+        directly with the official <code>https://api.notion.com</code> Blocks API. Your Notion credentials are encrypted at rest via
+        Atlassian Forge Secret Store, and page contents are rendered on demand with zero third-party middleman servers or external document storage.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>60-Second Admin Setup Guide</h2>
+      <ol class="steps">
+        <li>
+          <strong>Create a Read-Only Notion Integration:</strong> Open
+          <a href="https://www.notion.so/profile/integrations" target="_blank" rel="noopener noreferrer">https://www.notion.so/profile/integrations</a>,
+          click <em>New integration</em>, select your workspace, grant only <strong>Read content</strong>, and copy the integration token.
+        </li>
+        <li>
+          <strong>Share Private Pages or Team Folders with the Integration:</strong> In Notion, open the parent folder or page you want to preview,
+          click <code>•••</code> (top-right corner) &rarr; <code>Connections</code> &rarr; add your new integration. Child pages inherit access automatically.
+        </li>
+        <li>
+          <strong>Save the Token in Jira or Confluence:</strong> Open <em>Apps &rarr; Private Notion Preview Settings</em> in Jira (or
+          <em>Settings &rarr; Private Notion Preview Settings</em> in Confluence), paste your token, and click <strong>Verify &amp; Save Encrypted Token</strong>.
+        </li>
+        <li>
+          <strong>Paste Any Private Notion URL:</strong> Inside any Jira issue panel or Confluence macro, paste a private Notion page URL to view
+          headings, rich text, checklists, tables, code blocks, fresh signed images, and lazy-loaded toggles immediately.
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Support &amp; Security Contact</h2>
+      <p>
+        Maintained by <strong>Tangjie Wang</strong> (Independent Developer). For bug reports, feature requests, or security questions, open an issue at:
+        <a href="https://github.com/wtjjacobj/private-notion-preview-atlassian/issues" target="_blank" rel="noopener noreferrer">
+          github.com/wtjjacobj/private-notion-preview-atlassian/issues
+        </a>.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 Tangjie Wang. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>

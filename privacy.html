@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Private Notion Page Preview</title>
+  <style>
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f7f9fc; color:#172b4d; line-height:1.7; }
+    .wrap { max-width:820px; margin:32px auto; background:#fff; border:1px solid #dfe1e6; border-radius:10px; padding:32px; }
+    h1 { margin-top:0; font-size:24px; }
+    h2 { margin-top:24px; font-size:18px; }
+    a { color:#0052cc; }
+    code { background:#f1f2f4; padding:2px 6px; border-radius:4px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./index.html">&larr; Back to Documentation</a></p>
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> December 17, 2026<br /><strong>Developer / Data Controller:</strong> Tangjie Wang</p>
+
+    <h2>1. Architecture &amp; Data Flow</h2>
+    <p>
+      <strong>Private Notion Page Preview for Jira &amp; Confluence</strong> is built on Atlassian Forge. The app runs strictly inside
+      Atlassian's managed cloud runtime and communicates directly from Forge backend functions to Notion's official API
+      (<code>https://api.notion.com</code>). The developer does <strong>not</strong> operate any external backend servers, proxy databases,
+      or third-party analytics trackers.
+    </p>
+
+    <h2>2. Data We Store</h2>
+    <ul>
+      <li>
+        <strong>Encrypted Integration Credentials:</strong> Your Notion integration token is stored exclusively inside Atlassian Forge's
+        tenant-isolated, encrypted-at-rest Secret Store (<code>@forge/kvs</code> <code>setSecret</code>). Secrets are never returned to the browser frontend or logged.
+      </li>
+      <li>
+        <strong>Linked Page References:</strong> When you link a Notion page to a Jira issue or Confluence macro, the app stores only the
+        Notion Page ID, URL, and title metadata inside your Atlassian site's Forge Key-Value Store so the card remembers which page to display.
+      </li>
+    </ul>
+
+    <h2>3. Data We Do NOT Store</h2>
+    <p>
+      Notion document bodies, comments, tables, and temporary S3 signed media URLs are fetched live on demand when a user opens the panel or
+      expands a toggle block, rendered directly to the authorized Jira/Confluence user, and <strong>never persisted</strong> to disk or external storage.
+    </p>
+
+    <h2>4. Subprocessors &amp; External Connections</h2>
+    <p>
+      Apart from Atlassian Forge (hosting and storage), the only external service contacted at runtime is <strong>Notion Labs, Inc.</strong>
+      (<code>https://api.notion.com</code> and Notion-signed image CDN URLs) solely to retrieve the pages explicitly shared with your integration.
+    </p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>
+      Administrators may revoke and permanently delete the stored Notion token at any time by clicking <em>Disconnect Token</em> inside the
+      app settings. Individual users can remove linked page references via <em>Change / Unlink</em>. Uninstalling the app from your Atlassian site
+      triggers Atlassian's standard tenant storage cleanup.
+    </p>
+
+    <h2>6. Contact</h2>
+    <p>
+      For privacy inquiries or deletion requests, please contact the developer via
+      <a href="https://github.com/wtjjacobj/private-notion-preview-atlassian/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+    </p>
+  </div>
+</body>
+</html>
